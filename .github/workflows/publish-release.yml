@@ -1,5 +1,5 @@
 name: Publish Aquinas release (same model files)
-# Creates the v0.2.0-alpha.3 prerelease. The GGUF files are not rebuilt: they are downloaded from v0.2.0-alpha.2 and
+# Creates the v0.2.0-alpha.4 prerelease. The GGUF files are not rebuilt: they are downloaded from v0.2.0-alpha.3 and
 # the release is refused unless their SHA-256 match models/aquinas-neuron/SHA256SUMS. The Modelfile, NOTICE, and
 # licence come from this commit, which is also the commit the tag points to, so the tagged install_ollama.sh matches.
 # Runs once when this file lands on main, or by hand; it never replaces an existing release.
@@ -20,8 +20,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      TAG: v0.2.0-alpha.3
-      FROM: v0.2.0-alpha.2
+      TAG: v0.2.0-alpha.4
+      FROM: v0.2.0-alpha.3
     steps:
       - uses: actions/checkout@v4
       - name: Refuse to replace an existing release

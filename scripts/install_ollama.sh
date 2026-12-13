@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # One-line install of the experimental Aquinas Neuron model for Ollama (Linux and macOS). No clone needed:
 #
-#   curl -fsSL https://raw.githubusercontent.com/BibliothecaCatholica/aquinas/v0.2.0-alpha.3/scripts/install_ollama.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/BibliothecaCatholica/aquinas/v0.2.0-alpha.3/scripts/install_ollama.sh | bash -s -- --with-tool
+#   curl -fsSL https://raw.githubusercontent.com/BibliothecaCatholica/aquinas/v0.2.0-alpha.4/scripts/install_ollama.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/BibliothecaCatholica/aquinas/v0.2.0-alpha.4/scripts/install_ollama.sh | bash -s -- --with-tool
 #
 # What you get: one file that is LiquidAI's LFM3-1.7B with the Bibliotheca Catholica adapter already merged into it.
 # You do not download LFM3 separately: Ollama cannot apply an adapter to a model at run time, so the two are combined
@@ -15,7 +15,7 @@
 # reviewed; not a teaching authority. Check the primary text.
 set -euo pipefail
 
-VERSION="v0.2.0-alpha.3"  # the release this script belongs to: model files and tool come from the same tag
+VERSION="v0.2.0-alpha.4"  # the release this script belongs to: model files and tool come from the same tag
 RELEASE="https://github.com/BibliothecaCatholica/aquinas/releases/download/$VERSION"
 TAG="aquinas-neuron"
 # Pinned checksums of the release files (models/aquinas-neuron/README.md).
