@@ -5,8 +5,8 @@
 - The model files are the same: both GGUF files are re-attached from v0.2.0-alpha.3 with unchanged checksums.
 - Optional meaning-based reranking in the tool (`ask --rerank`, using an embedding model served by Ollama). Word search
   stays the default, and the tool falls back to it, and says why, when Ollama or the vectors are missing.
-- 50 fresh confirmation questions for retrieval evaluation (`data/evaluation/confirmation.jsonl`). Reranking improves
-  retrieval on both question sets; it is not a measure of answer accuracy.
+- 50 fresh confirmation questions for retrieval evaluation (`data/evaluation/confirmation.jsonl`). Reranking changes
+  which article is ranked first on both question sets; it is not a measure of answer accuracy.
 
 **Experimental alpha. Answer quality has not been reviewed. Not a teaching authority and not a demonstrated improvement
 over the base model. Check the primary text.** The model alone has no access to the Summa; use it through the Aquinas
