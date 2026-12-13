@@ -1,12 +1,12 @@
-# Aquinas Neuron (experimental), v0.2.0-alpha.3
+# Aquinas Neuron (experimental), v0.2.0-alpha.4
 
-## What changed since v0.2.0-alpha.2
+## What changed since v0.2.0-alpha.3
 
-- The model files are the same: both GGUF files are re-attached from v0.2.0-alpha.2 with unchanged checksums.
-- Retrieval fixes in the tool: article titles are indexed and weighted, common question words are ignored, and results
-  are ranked by article (`results/retrieval/`).
-- The one-line install command now fetches `install_ollama.sh` from this release tag instead of `main`, so the script,
-  the model files, and the tool it clones (`--with-tool`) always come from the same release.
+- The model files are the same: both GGUF files are re-attached from v0.2.0-alpha.3 with unchanged checksums.
+- Optional meaning-based reranking in the tool (`ask --rerank`, using an embedding model served by Ollama). Word search
+  stays the default, and the tool falls back to it, and says why, when Ollama or the vectors are missing.
+- 50 fresh confirmation questions for retrieval evaluation (`data/evaluation/confirmation.jsonl`). Reranking changes
+  which article is ranked first on both question sets; it is not a measure of answer accuracy.
 
 **Experimental alpha. Answer quality has not been reviewed. Not a teaching authority and not a demonstrated improvement
 over the base model. Check the primary text.** The model alone has no access to the Summa; use it through the Aquinas
@@ -30,7 +30,7 @@ the embedded chat template, so `ollama run aquinas-neuron` answers directly.
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BibliothecaCatholica/aquinas/v0.2.0-alpha.3/scripts/install_ollama.sh | bash
+curl -fsSL https://raw.githubusercontent.com/BibliothecaCatholica/aquinas/v0.2.0-alpha.4/scripts/install_ollama.sh | bash
 ollama run aquinas-neuron
 python -m aquinas.cli ask 'When does an unjust law bind in conscience?' --model aquinas-neuron --mode rag
 ```
@@ -47,6 +47,6 @@ Manual steps for Windows and macOS are in the README.
 - Not run: GPU inference, a sealed or fresh evaluation, independent scholarly review.
 
 The GGUF files were built for v0.2.0-alpha.2 from the repository's `scripts/build_gguf.sh` by the release workflow,
-which refused to publish unless the checksums matched the ones above; the v0.2.0-alpha.3 workflow downloads them from
-that release and again refuses to publish unless they match. The Q8_0 file is bit-identical to the one tested in development; Q4_K_M
+which refused to publish unless the checksums matched the ones above; the v0.2.0-alpha.4 workflow downloads them from
+v0.2.0-alpha.3 and again refuses to publish unless they match. The Q8_0 file is bit-identical to the one tested in development; Q4_K_M
 quantization differs slightly between CPU types, so the Q4_K_M file was tested again after publication. Licence: LFM Open License v1.0; see `NOTICE`.
