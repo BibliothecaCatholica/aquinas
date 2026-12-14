@@ -23,7 +23,7 @@ jobs:
       TAG: v0.2.0-alpha.4
       FROM: v0.2.0-alpha.3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Refuse to replace an existing release
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then echo "Release $TAG already exists; nothing to do."; exit 1; fi
